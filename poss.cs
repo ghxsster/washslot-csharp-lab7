@@ -6,11 +6,7 @@ namespace WashSlotApp
     {
         public static bool CanBookSlot(int activeBookingsCount, int penaltyPoints, int maxBookings = 2)
         {
-            if (activeBookingsCount < maxBookings && penaltyPoints == 0)
-            {
-                return true;
-            }
-            return false;
+            return activeBookingsCount < maxBookings && penaltyPoints == 0;
         }
 
         static void Main(string[] args)
