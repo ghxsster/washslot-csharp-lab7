@@ -27,7 +27,12 @@ namespace WashSlotApp
 
 	public static bool EvaluateBookingStart(DateTime bookingStart, bool isCancelled)
 	{
-    		return isCancelled ? false : (bookingStart - DateTime.Now).TotalMinutes >= 15;
+  	  if (bookingStart < DateTime.Now)
+   	 {
+     	   throw new ArgumentOutOfRangeException(nameof(bookingStart), "Время начала бронирования не может быть в прошлом.");
+    	 }
+
+    return isCancelled ? false : (bookingStart - DateTime.Now).TotalMinutes >= 15;
 	}
         static void Main(string[] args)
         {
