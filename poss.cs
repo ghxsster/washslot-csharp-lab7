@@ -24,6 +24,12 @@ namespace WashSlotApp
             // Бронирование доступно при соблюдении лимита и отсутствии штрафов
             return activeBookingsCount < maxBookings && penaltyPoints == 0;
         }
+	/// <summary>
+	/// Проверяет, можно ли начать бронирование.
+	/// </summary>
+	/// <param name="bookingStart">Время начала бронирования.</param>
+	/// <param name="isCancelled">Признак отмены бронирования.</param>
+	/// <returns>Возвращает true, если бронирование можно начать.</returns>
 
 	public static bool EvaluateBookingStart(DateTime bookingStart, bool isCancelled)
 	{
@@ -34,10 +40,14 @@ namespace WashSlotApp
 
     return isCancelled ? false : (bookingStart - DateTime.Now).TotalMinutes >= 15;
 	}
+
         static void Main(string[] args)
-        {
-            bool canBook = CanBookSlot(activeBookingsCount: 1, penaltyPoints: 0);
-            Console.WriteLine($"Доступно бронирование: {canBook}");
-        }
+	{
+    	   bool canBook = CanBookSlot(activeBookingsCount: 1, penaltyPoints: 0);
+    	   Console.WriteLine($"Доступно бронирование: {canBook}");
+
+    	   bool canStart = EvaluateBookingStart(DateTime.Now.AddMinutes(30), false);
+    	   Console.WriteLine($"Можно начать бронирование: {canStart}");
+	}
     }
 }
