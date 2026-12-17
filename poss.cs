@@ -26,7 +26,6 @@ namespace WashSlotApp
         }
 	/// <summary>
 	/// Проверяет, можно ли начать бронирование.
-	/// </summary>
 	/// <param name="bookingStart">Время начала бронирования.</param>
 	/// <param name="isCancelled">Признак отмены бронирования.</param>
 	/// <returns>Возвращает true, если бронирование можно начать.</returns>
