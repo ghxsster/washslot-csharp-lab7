@@ -26,14 +26,9 @@ namespace WashSlotApp
         }
 
 	public static bool EvaluateBookingStart(DateTime bookingStart, bool isCancelled)
-{
-    if (isCancelled)
-    {
-        return false;
-    }
-
-    return (bookingStart - DateTime.Now).TotalMinutes >= 15;
-}
+	{
+    		return isCancelled ? false : (bookingStart - DateTime.Now).TotalMinutes >= 15;
+	}
         static void Main(string[] args)
         {
             bool canBook = CanBookSlot(activeBookingsCount: 1, penaltyPoints: 0);
