@@ -25,6 +25,10 @@ namespace WashSlotApp
             return activeBookingsCount < maxBookings && penaltyPoints == 0;
         }
 
+	public static bool EvaluateBookingStart(DateTime bookingStart, bool isCancelled)
+	{
+    	    throw new NotImplementedException();
+	}
         static void Main(string[] args)
         {
             bool canBook = CanBookSlot(activeBookingsCount: 1, penaltyPoints: 0);
